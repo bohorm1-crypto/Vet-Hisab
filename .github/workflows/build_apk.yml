@@ -13,8 +13,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+      - run: mv lib/main.dart /tmp/main.dart
       - run: flutter create . --org com.vethishab.app --project-name vet_hishab --overwrite
-      - run: flutter pub get
+      - run: mv -f /tmp/main.dart lib/main.dart
       - run: flutter build apk --release --no-tree-shake-icons
       - uses: actions/upload-artifact@v4
         with:
