@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create . --org com.vethishab.app --overwrite
-      - run: flutter build apk --release
+      - run: flutter create . --org com.vethishab.app --project-name vet_hishab --overwrite
+      - run: flutter pub get
+      - run: flutter build apk --release --no-tree-shake-icons
       - uses: actions/upload-artifact@v4
         with:
           name: VetHishab-APK
